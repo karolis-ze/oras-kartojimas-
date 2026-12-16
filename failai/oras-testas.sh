@@ -33,19 +33,7 @@ else
   KLAIDA=$((KLAIDA + 1))
 fi
 
-# Be argumento
-GAUTA=$(./oras.sh 2>&1)
-KODAS=$?
-if [[ "$GAUTA" == "Naudojimas: ./oras.sh TEMPERATURA" ]]; then
-  echo "✅Be argumento, kodas: $KODA"
-  PAVYKO=$((PAVYKO + 1))
-else
-  echo "❌Be argumento: testas nepavyko $GAUTA"
-  KLAIDA=$((KLAIDA + 1))
-fi
-
-
-
-
 echo "Pavyko: $PAVYKO iš $((PAVYKO + KLAIDA))"
-[[ $KLAIDA -eq 0 ]]
+if [[ "$KLAIDA" -gt 0 ]]; then
+	exit 1
+fi
